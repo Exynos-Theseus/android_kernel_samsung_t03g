@@ -69,6 +69,16 @@
 	regulator-max-microvolt = <3000000>;
 };
 
+&mshc_0 {
+	/*
+	 * Internal eMMC (Samsung VTU00M on the GT-N7100).
+	 * Never send erase/trim/discard/sanitize, whatever the CID says.  The
+	 * only erase-class commands this card ever gets are the CMD62 vendor-mode
+	 * writes of the VTU00M 0xf1 firmware patch (drivers/mmc/core).
+	 */
+	theseus,no-erase;
+};
+
 &s5c73m3 {
 	standby-gpios = <&gpm0 6 GPIO_ACTIVE_LOW>;   /* ISP_STANDBY */
 	vdda-supply = <&cam_vdda_reg>;
