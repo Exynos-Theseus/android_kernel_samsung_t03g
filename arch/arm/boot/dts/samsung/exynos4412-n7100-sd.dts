@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Samsung's Exynos4412 based T0 3G (GT-N7100) board, Exynos Theseus Android
+ * booted from the microSD card
+ *
+ * Android on the card never uses the internal eMMC: its controller is
+ * disabled, so no block device for it exists.
+ */
+
+#include "exynos4412-n7100.dts"
+
+&mshc_0 {
+	status = "disabled";
+};
